@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f3ed" />
+    <title>Little Bingo</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="page-header">
+        <div class="brand-mark" aria-hidden="true">B</div>
+        <div>
+          <p class="eyebrow">YOUR CUSTOM CARD</p>
+          <h1>Little Bingo</h1>
+        </div>
+        <div class="header-actions">
+          <button class="clear-button" id="clear-card" type="button">Clear card</button>
+          <button class="mode-button" id="mode-toggle" type="button">Done designing</button>
+        </div>
+      </header>
+
+      <section class="card-wrap" aria-label="Editable bingo card">
+        <div class="bingo-card" id="bingo-card"></div>
+      </section>
+
+      <p class="helper-text" id="helper-text">
+        Click any square to add your text. Longer phrases automatically shrink to fit.
+      </p>
+      <p class="save-note"><span class="save-dot" aria-hidden="true"></span> Your card saves on this device</p>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
