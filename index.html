@@ -10,7 +10,12 @@
   <body>
     <main class="app-shell">
       <header class="page-header">
-        <div class="brand-mark" aria-hidden="true">B</div>
+        <div class="brand-mark" aria-hidden="true">
+          <span class="brand-diamond"></span>
+          <span class="brand-diamond"></span>
+          <span class="brand-diamond"></span>
+          <span class="brand-diamond"></span>
+        </div>
         <div>
           <p class="eyebrow">YOUR CUSTOM CARD</p>
           <h1>Little Bingo</h1>
@@ -30,6 +35,14 @@
       </p>
       <p class="save-note"><span class="save-dot" aria-hidden="true"></span> Your card saves on this device</p>
     </main>
+    <div class="bingo-overlay" id="bingo-overlay" role="dialog" aria-modal="true" aria-labelledby="bingo-title" hidden>
+      <div class="fireworks" id="fireworks" aria-hidden="true"></div>
+      <div class="bingo-message">
+        <div class="bingo-burst" aria-hidden="true"></div>
+        <h2 id="bingo-title">BINGO</h2>
+        <button class="continue-button" id="continue-button" type="button">Continue</button>
+      </div>
+    </div>
     <script src="app.js"></script>
   </body>
 </html>

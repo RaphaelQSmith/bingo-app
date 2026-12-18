@@ -8,8 +8,13 @@ const fitContext = document.createElement('canvas').getContext('2d');
 const modeToggle = document.querySelector('#mode-toggle');
 const clearButton = document.querySelector('#clear-card');
 const helperText = document.querySelector('#helper-text');
+const bingoOverlay = document.querySelector('#bingo-overlay');
+const fireworks = document.querySelector('#fireworks');
+const continueButton = document.querySelector('#continue-button');
 const markedTiles = new Set();
+const acknowledgedWins = new Set();
 let isPlaying = false;
+markedTiles.add(CENTER_TILE_INDEX);
 
 function readSavedCells() {
   try {
@@ -132,8 +137,10 @@ function renderCard(cells) {
     textarea.wrap = 'soft';
     textarea.setAttribute('aria-label', `Bingo square ${index + 1}`);
     textarea.addEventListener('input', () => {
-      markedTiles.delete(index);
-      tile.classList.remove('is-correct');
+      if (index !== CENTER_TILE_INDEX) {
+        markedTiles.delete(index);
+        tile.classList.remove('is-correct');
+      }
       fitText(textarea);
       saveCells();
     });
@@ -158,12 +165,13 @@ function updatePlayMode() {
   card.querySelectorAll('.tile').forEach((tile) => {
     const index = Number(tile.dataset.index);
     const textarea = tile.querySelector('textarea');
-    const isMarked = markedTiles.has(index);
+    const isMarked = index === CENTER_TILE_INDEX || markedTiles.has(index);
+    const isCenter = index === CENTER_TILE_INDEX;
     textarea.readOnly = isPlaying;
     textarea.tabIndex = isPlaying ? -1 : 0;
     tile.classList.toggle('is-correct', isMarked);
 
-    if (isPlaying) {
+    if (isPlaying && !isCenter) {
       tile.setAttribute('role', 'button');
       tile.setAttribute('aria-pressed', String(isMarked));
       tile.setAttribute('aria-label', `Bingo square ${index + 1}${isMarked ? ', marked correct' : ''}`);
@@ -174,6 +182,11 @@ function updatePlayMode() {
       tile.removeAttribute('aria-label');
       tile.tabIndex = -1;
     }
+
+    if (isCenter) {
+      tile.classList.add('is-center-free');
+      tile.classList.remove('is-correct');
+    }
   });
 }
 
@@ -181,6 +194,9 @@ modeToggle.addEventListener('click', () => {
   isPlaying = !isPlaying;
   if (!isPlaying) {
     markedTiles.clear();
+    markedTiles.add(CENTER_TILE_INDEX);
+    acknowledgedWins.clear();
+    bingoOverlay.hidden = true;
   }
   updatePlayMode();
   if (isPlaying) {
@@ -188,14 +204,88 @@ modeToggle.addEventListener('click', () => {
   }
 });
 
+function getWinningPatterns() {
+  const wins = [];
+
+  for (let row = 0; row < 5; row += 1) {
+    const pattern = Array.from({ length: 5 }, (_, column) => row * 5 + column);
+    if (pattern.every((index) => markedTiles.has(index))) {
+      wins.push(`row-${row}`);
+    }
+  }
+
+  for (let column = 0; column < 5; column += 1) {
+    const pattern = Array.from({ length: 5 }, (_, row) => row * 5 + column);
+    if (pattern.every((index) => markedTiles.has(index))) {
+      wins.push(`column-${column}`);
+    }
+  }
+
+  const firstDiagonal = [0, 6, 12, 18, 24];
+  const secondDiagonal = [4, 8, 12, 16, 20];
+  if (firstDiagonal.every((index) => markedTiles.has(index))) {
+    wins.push('diagonal-main');
+  }
+  if (secondDiagonal.every((index) => markedTiles.has(index))) {
+    wins.push('diagonal-anti');
+  }
+
+  return wins;
+}
+
+function createFireworks() {
+  const colors = ['#ff7658', '#ffd166', '#70c1a2', '#91baff', '#f6a5c0'];
+  fireworks.replaceChildren();
+
+  for (let index = 0; index < 20; index += 1) {
+    const spark = document.createElement('span');
+    spark.className = 'spark';
+    spark.style.setProperty('--left', `${5 + Math.random() * 90}%`);
+    spark.style.setProperty('--top', `${8 + Math.random() * 82}%`);
+    spark.style.setProperty('--size', `${4 + Math.random() * 5}px`);
+    spark.style.setProperty('--color', colors[index % colors.length]);
+    spark.style.setProperty('--delay', `${(Math.random() * 1.2).toFixed(2)}s`);
+    fireworks.append(spark);
+  }
+}
+
+function showBingo() {
+  if (!bingoOverlay.hidden) return;
+  createFireworks();
+  bingoOverlay.hidden = false;
+  continueButton.focus();
+}
+
+continueButton.addEventListener('click', () => {
+  bingoOverlay.hidden = true;
+  getWinningPatterns().forEach((pattern) => acknowledgedWins.add(pattern));
+  if (isPlaying) {
+    card.querySelector('.tile[aria-pressed="true"]')?.focus() ||
+      card.querySelector('.tile')?.focus();
+  }
+});
+
 function toggleTile(tile) {
   const index = Number(tile.dataset.index);
+  if (index === CENTER_TILE_INDEX) return;
   if (markedTiles.has(index)) {
     markedTiles.delete(index);
   } else {
     markedTiles.add(index);
   }
   updatePlayMode();
+
+  const activePatterns = getWinningPatterns();
+  acknowledgedWins.forEach((pattern) => {
+    if (!activePatterns.includes(pattern)) {
+      acknowledgedWins.delete(pattern);
+    }
+  });
+
+  const winningPattern = activePatterns.find((pattern) => !acknowledgedWins.has(pattern));
+  if (isPlaying && winningPattern) {
+    showBingo();
+  }
 }
 
 card.addEventListener('click', (event) => {
@@ -215,6 +305,8 @@ card.addEventListener('keydown', (event) => {
 
 clearButton.addEventListener('click', () => {
   markedTiles.clear();
+  markedTiles.add(CENTER_TILE_INDEX);
+  acknowledgedWins.clear();
   renderCard(DEFAULT_CELLS);
   saveCells();
   card.querySelector('textarea').focus();
