@@ -21,6 +21,13 @@
           <h1>Little Bingo</h1>
         </div>
         <div class="header-actions">
+          <div class="bingo-counter" aria-label="Bingo count">
+            <span>Bingos</span>
+            <strong id="bingo-count">0</strong>
+          </div>
+          <button class="save-button" id="save-card" type="button">Save</button>
+          <button class="save-button" id="load-card" type="button">Load</button>
+          <input id="load-file" type="file" accept=".csv,text/csv" hidden />
           <button class="clear-button" id="clear-card" type="button">Clear card</button>
           <button class="mode-button" id="mode-toggle" type="button">Done designing</button>
         </div>

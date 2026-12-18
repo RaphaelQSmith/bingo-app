@@ -7,6 +7,10 @@ Select **Done designing** to enter play mode. Click a square to mark it correct,
 When all five squares in a row, column, or diagonal are marked correct, a fireworks **BINGO** animation appears until you select **Continue**.
 The center square is always free: it counts as marked correct in play-mode win detection but keeps its neutral appearance and cannot be clicked.
 
+Use **Save** to download all 25 tile texts as a local CSV backup. Use **Load** to import a saved file and restore the card. Loading resets play marks and returns to design mode.
+
+The top-right counter tracks current winning lines. Completing a line adds a Bingo; unmarking a tile from a winning line subtracts one.
+
 ## Run it
 
 Open `index.html` in a browser. No install or build step is needed.

@@ -1,7 +1,7 @@
 :root {
   font-family: 'Trebuchet MS', Arial, sans-serif;
-  color: #23322d;
-  background: #f5f3ed;
+  color: #edf1ea;
+  background: #171c1a;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -19,8 +19,8 @@ body {
   min-height: 100vh;
   margin: 0;
   background:
-    radial-gradient(ellipse at 50% 43%, rgba(255, 255, 255, 0.92), transparent 49%),
-    #f5f3ed;
+    radial-gradient(ellipse at 50% 38%, rgba(67, 82, 74, 0.32), transparent 52%),
+    #171c1a;
 }
 
 button,
@@ -53,6 +53,33 @@ textarea {
   margin-left: auto;
 }
 
+.bingo-counter {
+  min-width: 72px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 10px;
+  border: 1px solid #3d4843;
+  border-radius: 10px;
+  color: #c7d0c9;
+  background: rgba(46, 56, 51, 0.92);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.bingo-counter strong {
+  min-width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  color: #fffdf6;
+  background: #dd7051;
+  font-size: 12px;
+}
+
 .brand-mark {
   width: 44px;
   height: 44px;
@@ -76,7 +103,7 @@ textarea {
 
 .eyebrow {
   margin: 0 0 2px;
-  color: #86918a;
+  color: #aab6af;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.16em;
@@ -84,6 +111,7 @@ textarea {
 
 h1 {
   margin: 0;
+  color: #f1f4ef;
   font-family: 'Trebuchet MS', Arial, sans-serif;
   font-size: 22px;
   font-weight: 600;
@@ -92,10 +120,10 @@ h1 {
 
 .clear-button {
   padding: 9px 13px;
-  border: 1px solid #e4e1d8;
+  border: 1px solid #3d4843;
   border-radius: 10px;
-  color: #69756e;
-  background: rgba(255, 255, 255, 0.62);
+  color: #c7d0c9;
+  background: rgba(46, 56, 51, 0.92);
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
@@ -114,6 +142,24 @@ h1 {
   transition: background 140ms ease, border-color 140ms ease;
 }
 
+.save-button {
+  padding: 9px 13px;
+  border: 1px solid #3d4843;
+  border-radius: 10px;
+  color: #c7d0c9;
+  background: rgba(46, 56, 51, 0.92);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 140ms ease, color 140ms ease, background 140ms ease;
+}
+
+.save-button:hover {
+  border-color: #78a18a;
+  color: #edf4ef;
+  background: #394940;
+}
+
 .mode-button:hover {
   border-color: #426851;
   background: #426851;
@@ -125,17 +171,17 @@ h1 {
 
 .clear-button:hover {
   border-color: #dd7051;
-  color: #bb5539;
-  background: #fffdf8;
+  color: #f4a18a;
+  background: #394940;
 }
 
 .card-wrap {
   width: min(100%, 90vh);
   padding: clamp(13px, 3.2vw, 22px);
-  border: 1px solid #e9e5db;
+  border: 1px solid #46534d;
   border-radius: 25px;
-  background: #fffdf8;
-  box-shadow: 0 20px 60px rgba(48, 57, 48, 0.09), 0 2px 6px rgba(48, 57, 48, 0.04);
+  background: #252c29;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.34), 0 2px 8px rgba(0, 0, 0, 0.24);
 }
 
 .bingo-card {
@@ -155,20 +201,20 @@ h1 {
   min-height: 0;
   padding: 0;
   overflow: hidden;
-  border: 1px solid #e9e8dd;
+  border: 1px solid #46514d;
   border-radius: clamp(8px, 2vw, 13px);
-  background: #f9f8f2;
+  background: #303936;
   transition: border-color 140ms ease, background 140ms ease, box-shadow 140ms ease;
 }
 
 .tile:hover {
-  border-color: #c9d4c6;
-  background: #f5f7f0;
+  border-color: #73877e;
+  background: #36433e;
 }
 
 .tile:focus-within {
-  border-color: #78a18a;
-  background: #fffefa;
+  border-color: #8aab9b;
+  background: #394741;
   box-shadow: 0 0 0 2px rgba(120, 161, 138, 0.15);
 }
 
@@ -181,7 +227,7 @@ h1 {
   border: 0;
   outline: 0;
   resize: none;
-  color: #34443c;
+  color: #edf1ea;
   background: transparent;
   font-family: 'Trebuchet MS', Arial, sans-serif;
   font-size: 16px;
@@ -194,19 +240,19 @@ h1 {
 }
 
 .tile textarea::placeholder {
-  color: #b7bdb5;
+  color: #9aa69f;
   font-size: var(--placeholder-size, 12px);
   font-weight: 500;
   opacity: 0.8;
 }
 
 .tile.is-center {
-  border-color: #f2ded4;
-  background: #fbede6;
+  border-color: #70594f;
+  background: #4a403b;
 }
 
 .tile.is-center textarea {
-  color: #ba6246;
+  color: #f2a58e;
   font-family: 'Trebuchet MS', Arial, sans-serif;
   font-weight: 700;
 }
@@ -229,20 +275,20 @@ h1 {
 }
 
 .tile.is-correct {
-  border-color: #9ac9a5;
-  background: #dff1e2;
+  border-color: #75b68a;
+  background: #315a43;
 }
 
 .tile.is-correct:hover {
-  border-color: #76b286;
-  background: #d2ebd7;
+  border-color: #8ac79c;
+  background: #39684d;
 }
 
 .tile.is-correct::after {
   position: absolute;
   top: 7%;
   right: 9%;
-  color: #33804a;
+  color: #d7f3df;
   content: '\2713';
   font-size: clamp(12px, 3vw, 18px);
   font-weight: 700;
@@ -252,7 +298,7 @@ h1 {
 
 .helper-text {
   margin: 22px 0 0;
-  color: #7d8880;
+  color: #aab4ae;
   font-size: 13px;
   line-height: 1.5;
   text-align: center;
@@ -263,7 +309,7 @@ h1 {
   align-items: center;
   gap: 7px;
   margin: 12px 0 0;
-  color: #9aa39b;
+  color: #87968e;
   font-size: 11px;
 }
 
@@ -281,7 +327,7 @@ h1 {
   display: grid;
   place-items: center;
   overflow: hidden;
-  background: rgba(35, 50, 45, 0.42);
+  background: rgba(11, 15, 13, 0.72);
   backdrop-filter: blur(8px);
 }
 
@@ -402,6 +448,7 @@ h1 {
   .header-actions {
     width: 100%;
     justify-content: flex-end;
+    flex-wrap: wrap;
   }
 
   .card-wrap {
